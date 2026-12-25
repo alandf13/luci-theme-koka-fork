@@ -1,14 +1,10 @@
 # Koka Modern for LuCI
 
-> **Форк Koka Modern на базе v2026.12.15-r272.**
-> Добавлены единая настройка **«Размытие меню и центральной части»** (0–40 px, по умолчанию 18), переключатель **«Стекло»** в настройках Koka и исправленная выдача пользовательского фона через CGI `/cgi-bin/luci-theme-koka-bg`. Пользовательские ярлыки главной страницы и личный фон в репозиторий не включены.
+### Fork changes
 
-### Отличия форка
-
-- **Размытие** — один ползунок «Размытие меню и центральной части» в разделе «Система → Koka → Интерфейс»; меню и центральные панели используют общие CSS-переменные `--fs-menu-blur` / `--fs-content-blur`.
-- **Стекло** — переключатель «Стекло: Вкл/Выкл» добавлен прямо в настройки Koka (хранится в `localStorage['koka-glass']`).
-- **Фон** — новый CGI `theme/www/cgi-bin/luci-theme-koka-bg` отдаёт `/etc/koka/login-bg` (PNG/JPEG по сигнатуре), убран запрет `--bu: none !important`.
-- В форке нет пользовательских ярлыков на главной странице и персонального фона.
+- **Blur** — single **Menu and content blur** setting (0–40 px, default 18) in **System → Koka → Interface**, controlling both menus and central panels.
+- **Glass** — **Glass: On/Off** toggle in Koka settings (`localStorage['koka-glass']`).
+- **Background** — new `theme/www/cgi-bin/luci-theme-koka-bg` CGI serving `/etc/koka/login-bg` (PNG/JPEG); removed the `--bu: none !important` override.
 
 Тёмная, аккуратная и **самостоятельная** тема для LuCI: движок темы входит в сам
 пакет, `luci-theme-footstrap` больше не нужен.
