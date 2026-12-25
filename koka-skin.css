@@ -3,7 +3,6 @@
 :root {
 	--N: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 	--M: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-	--bu: none !important;
 }
 
 :root:not([data-palette])[data-darkmode="true"] {
@@ -139,8 +138,8 @@ html:not([data-palette])[data-darkmode="false"] body {
 	box-shadow:
 		0 18px 40px rgba(2, 8, 23, .22),
 		inset 0 1px 0 rgba(255, 255, 255, .06) !important;
-	-webkit-backdrop-filter: blur(18px) saturate(1.2);
-	backdrop-filter: blur(18px) saturate(1.2);
+	-webkit-backdrop-filter: blur(var(--fs-content-blur)) saturate(1.2);
+	backdrop-filter: blur(var(--fs-content-blur)) saturate(1.2);
 }
 
 /* РЎС‚РµРєР»Рѕ С€Р°РїРєРё Р¶РёРІС‘С‚ РЅР° РїСЃРµРІРґРѕСЌР»РµРјРµРЅС‚Рµ, Р° РЅРµ РЅР° СЃР°РјРѕРј .fs-sidebar.
@@ -174,8 +173,8 @@ html:not([data-palette])[data-darkmode="false"] body {
 	background: color-mix(in srgb, var(--an) 62%, transparent);
 	border-radius: inherit;
 	pointer-events: none;
-	-webkit-backdrop-filter: blur(18px) saturate(1.2);
-	backdrop-filter: blur(18px) saturate(1.2);
+	-webkit-backdrop-filter: blur(var(--fs-menu-blur)) saturate(1.2);
+	backdrop-filter: blur(var(--fs-menu-blur)) saturate(1.2);
 	/* Отдельный слой для блюра: без него липкая шапка пересобирает
 	 * подложку на каждом кадре и иконки поверх неё визуально дрожат. */
 	transform: translateZ(0);
@@ -229,8 +228,8 @@ html:not([data-palette])[data-darkmode="false"] body {
 .koka-glass ul.dropdown,
 .koka-glass .cbi-dropdown > ul.dropdown {
 	background: color-mix(in srgb, var(--an) 82%, transparent) !important;
-	-webkit-backdrop-filter: blur(20px) saturate(1.2);
-	backdrop-filter: blur(20px) saturate(1.2);
+	-webkit-backdrop-filter: blur(var(--fs-menu-blur-lg)) saturate(1.2);
+	backdrop-filter: blur(var(--fs-menu-blur-lg)) saturate(1.2);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -753,8 +752,8 @@ body[data-page="admin-network-network"] #view tr[id^="cbi-network-dev:"] .koka-d
 	background: color-mix(in srgb, var(--an) 78%, transparent) !important;
 	border-color: rgba(255, 255, 255, .14) !important;
 	box-shadow: 0 18px 46px rgba(2, 8, 23, .32) !important;
-	-webkit-backdrop-filter: blur(20px) saturate(1.15);
-	backdrop-filter: blur(20px) saturate(1.15);
+	-webkit-backdrop-filter: blur(var(--fs-menu-blur-lg)) saturate(1.15);
+	backdrop-filter: blur(var(--fs-menu-blur-lg)) saturate(1.15);
 }
 
 .koka-menu-frost { display: none !important; }
@@ -836,6 +835,12 @@ body[data-page="admin-network-network"] #view tr[id^="cbi-network-dev:"] .koka-d
 	--fs-radius: 12px;
 	--fs-radius-sm: 12px;
 	--fs-radius-lg: 16px;
+	--fs-menu-blur: 18px;
+	--fs-menu-blur-lg: calc(var(--fs-menu-blur) * 1.1);
+	--fs-menu-blur-sm: calc(var(--fs-menu-blur) * .78);
+	--fs-menu-blur-xs: calc(var(--fs-menu-blur) * .55);
+	--fs-content-blur: var(--fs-menu-blur);
+	--fs-content-blur-lg: var(--fs-menu-blur-lg);
 }
 
 /* Clickable things must look clickable; dead controls must not. */
@@ -1544,8 +1549,8 @@ html[data-koka-qa="mono"] {
 	box-shadow:
 		0 30px 80px rgba(2, 8, 23, .42),
 		inset 0 1px 0 rgba(255, 255, 255, .07);
-	-webkit-backdrop-filter: blur(20px) saturate(1.15);
-	backdrop-filter: blur(20px) saturate(1.15);
+	-webkit-backdrop-filter: blur(var(--fs-content-blur-lg)) saturate(1.15);
+	backdrop-filter: blur(var(--fs-content-blur-lg)) saturate(1.15);
 	animation: koka-login-in .28s ease-out both;
 }
 
@@ -1830,8 +1835,8 @@ html[data-koka-qa="mono"] {
 	.koka-glass .fs-bar::before,
 	.koka-glass header.fs-bar::before {
 		background: color-mix(in srgb, var(--an) 76%, transparent);
-		-webkit-backdrop-filter: blur(10px) saturate(1.15) !important;
-		backdrop-filter: blur(10px) saturate(1.15) !important;
+		-webkit-backdrop-filter: blur(var(--fs-menu-blur-xs)) saturate(1.15) !important;
+		backdrop-filter: blur(var(--fs-menu-blur-xs)) saturate(1.15) !important;
 	}
 
 	.koka-glass .modal,
@@ -1844,8 +1849,8 @@ html[data-koka-qa="mono"] {
 	.koka-glass .cbi-dropdown > ul.dropdown,
 	.koka-glass .fs-sidebar ul.nav ul,
 	.koka-glass #topmenu ul {
-		-webkit-backdrop-filter: blur(14px) saturate(1.1) !important;
-		backdrop-filter: blur(14px) saturate(1.1) !important;
+		-webkit-backdrop-filter: blur(var(--fs-menu-blur-sm)) saturate(1.1) !important;
+		backdrop-filter: blur(var(--fs-menu-blur-sm)) saturate(1.1) !important;
 	}
 
 	.koka-glass #view .cbi-section,
@@ -2304,8 +2309,8 @@ html[data-koka-qa="mono"] {
 	border: 1px solid var(--fs-border);
 	background: color-mix(in srgb, var(--fs-panel) 94%, transparent);
 	box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
-	-webkit-backdrop-filter: blur(14px);
-	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(var(--fs-menu-blur-sm));
+	backdrop-filter: blur(var(--fs-menu-blur-sm));
 }
 
 .koka-menu[hidden] {
@@ -2910,8 +2915,8 @@ html[data-koka-qa="mono"] {
 	border-radius: 12px;
 	background: color-mix(in srgb, var(--fs-panel) 94%, transparent);
 	box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
-	-webkit-backdrop-filter: blur(14px);
-	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(var(--fs-menu-blur-sm));
+	backdrop-filter: blur(var(--fs-menu-blur-sm));
 }
 
 .koka-hero-menu-item {

@@ -1,0 +1,30 @@
+#!/bin/sh
+# Serve the uploaded Koka background image from /etc/koka/login-bg.
+FILE=/etc/koka/login-bg
+
+if [ ! -r "$FILE" ]; then
+	printf 'Status: 404 Not Found\r\n'
+	printf 'Content-Type: text/plain\r\n'
+	printf 'Cache-Control: no-store\r\n'
+	printf 'X-Content-Type-Options: nosniff\r\n'
+	printf '\r\n'
+	exit 0
+fi
+
+MAGIC=$(hexdump -v -n 8 -e '1/1 "%02x"' "$FILE" 2>/dev/null)
+case "$MAGIC" in
+	ffd8ff*) MIME=image/jpeg ;;
+	89504e47*) MIME=image/png ;;
+	474946*) MIME=image/gif ;;
+	52494646*) MIME=image/webp ;;
+	*) MIME=image/jpeg ;;
+esac
+
+printf 'Status: 200 OK\r\n'
+printf 'Content-Type: %s\r\n' "$MIME"
+printf 'Cache-Control: public, max-age=31536000, immutable\r\n'
+printf 'X-Content-Type-Options: nosniff\r\n'
+printf "Content-Security-Policy: default-src 'none'; sandbox\r\n"
+printf '\r\n'
+cat "$FILE"
+exit 0
